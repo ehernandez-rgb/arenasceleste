@@ -1,0 +1,16 @@
+---
+import { translations } from "../i18n/translations";
+const en = translations.en.footer;
+const es = translations.es.footer;
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-gray-900 text-gray-400 py-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+    <p class="text-white font-semibold text-lg mb-2">Arenas Celeste</p>
+    <p class="text-sm mb-1">
+      &copy; {year} Arenas Celeste. <span data-en={en.rights} data-es={es.rights}>{en.rights}</span>
+    </p>
+    <p class="text-sm" data-en={en.managed} data-es={es.managed}>{en.managed}</p>
+  </div>
+</footer>

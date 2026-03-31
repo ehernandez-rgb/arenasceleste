@@ -1,0 +1,92 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Vacation rental in Pacifico Naumi, Costa Rica — valley views, modern amenities, and tropical paradise." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-white text-gray-800">
+    <slot />
+    <script>
+      // Language toggle
+      document.addEventListener("DOMContentLoaded", () => {
+        const langToggle = document.getElementById("lang-toggle");
+        if (!langToggle) return;
+
+        let currentLang = localStorage.getItem("lang") || "en";
+        applyLang(currentLang);
+
+        langToggle.addEventListener("click", () => {
+          currentLang = currentLang === "en" ? "es" : "en";
+          localStorage.setItem("lang", currentLang);
+          applyLang(currentLang);
+        });
+
+        function applyLang(lang: string) {
+          document.documentElement.lang = lang;
+          document.querySelectorAll("[data-en]").forEach((el) => {
+            const text = el.getAttribute(`data-${lang}`);
+            if (text) el.textContent = text;
+          });
+          if (langToggle) {
+            langToggle.textContent = lang === "en" ? "ES" : "EN";
+          }
+          // Toggle visibility for lang-specific elements
+          document.querySelectorAll("[data-lang]").forEach((el) => {
+            const elLang = el.getAttribute("data-lang");
+            if (el instanceof HTMLElement) {
+              el.style.display = elLang === lang ? "" : "none";
+            }
+          });
+        }
+      });
+
+      // Mobile menu toggle
+      document.addEventListener("DOMContentLoaded", () => {
+        const menuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+        if (!menuBtn || !mobileMenu) return;
+
+        menuBtn.addEventListener("click", () => {
+          mobileMenu.classList.toggle("hidden");
+        });
+
+        mobileMenu.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            mobileMenu.classList.add("hidden");
+          });
+        });
+      });
+
+      // Navbar scroll effect
+      document.addEventListener("DOMContentLoaded", () => {
+        const nav = document.getElementById("navbar");
+        if (!nav) return;
+        window.addEventListener("scroll", () => {
+          if (window.scrollY > 50) {
+            nav.classList.add("bg-white/95", "shadow-md", "backdrop-blur-sm");
+            nav.classList.remove("bg-transparent");
+          } else {
+            nav.classList.remove("bg-white/95", "shadow-md", "backdrop-blur-sm");
+            nav.classList.add("bg-transparent");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

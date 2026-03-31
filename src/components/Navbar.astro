@@ -1,0 +1,47 @@
+---
+import { translations } from "../i18n/translations";
+const en = translations.en.nav;
+const es = translations.es.nav;
+---
+
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16">
+      <!-- Logo -->
+      <a href="#" class="text-xl font-bold text-ocean">Arenas Celeste</a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#property" class="text-sm font-medium text-gray-700 hover:text-ocean transition-colors" data-en={en.property} data-es={es.property}>{en.property}</a>
+        <a href="#amenities" class="text-sm font-medium text-gray-700 hover:text-ocean transition-colors" data-en={en.amenities} data-es={es.amenities}>{en.amenities}</a>
+        <a href="#gallery" class="text-sm font-medium text-gray-700 hover:text-ocean transition-colors" data-en={en.gallery} data-es={es.gallery}>{en.gallery}</a>
+        <a href="#location" class="text-sm font-medium text-gray-700 hover:text-ocean transition-colors" data-en={en.location} data-es={es.location}>{en.location}</a>
+        <a href="#contact" class="text-sm font-medium text-gray-700 hover:text-ocean transition-colors" data-en={en.contact} data-es={es.contact}>{en.contact}</a>
+        <button id="lang-toggle" class="px-3 py-1 text-sm font-bold border-2 border-ocean text-ocean rounded-full hover:bg-ocean hover:text-white transition-colors cursor-pointer">ES</button>
+        <a href="#contact" class="px-4 py-2 bg-sunset text-white text-sm font-semibold rounded-lg hover:bg-sunset-dark transition-colors" data-en={en.bookNow} data-es={es.bookNow}>{en.bookNow}</a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="flex items-center gap-3 md:hidden">
+        <button id="lang-toggle-mobile" class="px-2 py-1 text-xs font-bold border-2 border-ocean text-ocean rounded-full">ES</button>
+        <button id="mobile-menu-btn" class="text-gray-700" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-sm border-t">
+    <div class="px-4 py-3 space-y-2">
+      <a href="#property" class="block py-2 text-gray-700 font-medium" data-en={en.property} data-es={es.property}>{en.property}</a>
+      <a href="#amenities" class="block py-2 text-gray-700 font-medium" data-en={en.amenities} data-es={es.amenities}>{en.amenities}</a>
+      <a href="#gallery" class="block py-2 text-gray-700 font-medium" data-en={en.gallery} data-es={es.gallery}>{en.gallery}</a>
+      <a href="#location" class="block py-2 text-gray-700 font-medium" data-en={en.location} data-es={es.location}>{en.location}</a>
+      <a href="#contact" class="block py-2 text-gray-700 font-medium" data-en={en.contact} data-es={es.contact}>{en.contact}</a>
+      <a href="#contact" class="block py-2 text-sunset font-semibold" data-en={en.bookNow} data-es={es.bookNow}>{en.bookNow}</a>
+    </div>
+  </div>
+</nav>

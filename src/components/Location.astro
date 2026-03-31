@@ -1,0 +1,39 @@
+---
+import { translations } from "../i18n/translations";
+const en = translations.en.location;
+const es = translations.es.location;
+---
+
+<section id="location" class="py-20 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold text-center text-jungle-dark mb-12" data-en={en.title} data-es={es.title}>{en.title}</h2>
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div>
+        <p class="text-lg text-gray-600 leading-relaxed mb-8" data-en={en.description} data-es={es.description}>{en.description}</p>
+        <ul class="space-y-3">
+          {en.highlights.map((h, i) => (
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-ocean mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+              </svg>
+              <span data-en={h} data-es={es.highlights[i]}>{h}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="rounded-2xl overflow-hidden shadow-xl">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.8!2d-85.67!3d10.55!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDMzJzAwLjAiTiA4NcKwNDAnMTIuMCJX!5e0!3m2!1sen!2scr!4v1"
+          width="100%"
+          height="400"
+          style="border:0;"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Pacifico Naumi location"
+          class="w-full"
+        ></iframe>
+      </div>
+    </div>
+  </div>
+</section>

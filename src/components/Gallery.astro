@@ -1,0 +1,36 @@
+---
+import { translations } from "../i18n/translations";
+const en = translations.en.nav;
+const es = translations.es.nav;
+
+const images = [
+  { src: "https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?w=600&q=80", alt: "Pool area" },
+  { src: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80", alt: "Living room" },
+  { src: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&q=80", alt: "Bedroom" },
+  { src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80", alt: "Kitchen" },
+  { src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80", alt: "Beach nearby" },
+  { src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80", alt: "Exterior view" },
+];
+---
+
+<section id="gallery" class="py-20 bg-sand-light">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-4xl font-bold text-center text-jungle-dark mb-12" data-en={en.gallery} data-es={es.gallery}>{en.gallery}</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      {images.map((img) => (
+        <div class="rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-shadow cursor-pointer group">
+          <img
+            src={img.src}
+            alt={img.alt}
+            class="w-full h-48 md:h-64 object-cover group-hover:scale-105 transition-transform duration-300"
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
+    <p class="text-center text-gray-500 mt-6 italic text-sm">
+      <span data-lang="en">* Stock photos — real property photos coming soon!</span>
+      <span data-lang="es" style="display:none">* Fotos de stock — fotos reales de la propiedad pronto!</span>
+    </p>
+  </div>
+</section>
